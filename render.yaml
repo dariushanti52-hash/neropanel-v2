@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: neropanel-v2ray
+    runtime: docker
+    plan: free
+    envVars:
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PUBLIC_BASE_URL
+        sync: false
+    disk:
+      name: neropanel-data
+      mountPath: /app/data
+      sizeGB: 1
